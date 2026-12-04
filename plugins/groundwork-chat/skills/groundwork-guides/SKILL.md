@@ -1,6 +1,6 @@
 ---
 name: groundwork-guides
-description: Work in Groundwork (groundwork.chat) through its connector - the notes clients and teammates leave on live sites and pages, replies, the next questions to ask a client, pages for clients (including pages with questions on them), putting the Note button on a client's website, working from notes in a project repo, capturing a client's brand, and starting projects from templates. This skill only points to the right guide, because Groundwork serves the current guide for each job. Use when someone says "process the inbox", "what did [client] send", "anything new in Groundwork", "reply to the note", "make a Groundwork page", "make a branded page", "make a how-to page", "add a question to the page", "put the Note button on [client]'s site", "did the script tag work", "capture [client]'s brand", "start a project for [client]", "what should we ask [client]", "how do I set up Groundwork", "teach me Groundwork", "help me get started", "I'm stuck in Groundwork", or anything about Groundwork notes, pages, clients or workspaces.
+description: Work in Groundwork (groundwork.chat) through its connector - the notes clients and teammates leave on live sites and pages, replies, the next questions to ask a client, pages for clients (including pages with questions on them), putting the Note button on a client's website, working from notes in a project repo, capturing a client's brand, and starting projects from templates. This skill only points to the right guide, because Groundwork serves the current guide for each job. Use when someone says "process the inbox", "what did [client] send", "anything new in Groundwork", "reply to the note", "make a Groundwork page", "make a branded page", "make a how-to page", "add a question to the page", "put the Note button on [client]'s site", "did the script tag work", "capture [client]'s brand", "start a project for [client]", "what should we ask [client]", "set up a volunteer schedule", "volunteer scheduling", "sign-up calendar for volunteers", "forgot my PIN", "how do I set up Groundwork", "teach me Groundwork", "help me get started", "I'm stuck in Groundwork", or anything about Groundwork notes, pages, clients or workspaces.
 ---
 
 # Groundwork
@@ -30,6 +30,7 @@ Call `get_guide` with the topic:
 | Make changes from notes while a project's repo is open | `repo-work` |
 | Capture a client's brand from their website for their pages | `brand` |
 | A quick read-only look at what's waiting | `whats-waiting` |
+| Set up a volunteer schedule for a project (hourly slots, weekly bookings, terms and breaks, name and PIN) | `schedule` |
 
 Not sure which topic fits? Start with `start`. A `get_guide` call with an unknown topic returns the list of current topics, so a guide added on the server later can still be found without a new plugin release.
 
