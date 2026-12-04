@@ -49,7 +49,7 @@ stays the inbox, so nothing is lost if the repo link is removed.
    Claude** (`/connect`) shows both, and keys for computers that can't sign in.
 2. **The repo copy (read-only fallback).** `<folder>/inbox/<note>.md` (+ `inbox/files/`) and
    `<folder>/threads/<note>.md` in the project's repo, where `<folder>` is `groundwork`, or
-   `groundwork/<slug>` when two projects share a repo (see the project map). Pull the repo first. The
+   `groundwork/<slug>` in the rare case two projects share a repo (normally each project has its own repo; see the project map). Pull the repo first. The
    copy is written in the background and can lag or miss a note if a write failed, so say that you
    read the copy, not the live inbox. Without the connector you cannot reply or set status.
 

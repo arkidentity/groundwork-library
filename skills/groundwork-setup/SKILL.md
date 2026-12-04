@@ -45,6 +45,10 @@ The Groundwork GitHub App can read **everything** in a repo it's installed on. S
   workspace into the project repo. Choose this for anything involving people's safety, health,
   legal or financial details.
 
+Note: this is about notes and workspace. A client's **website** always gets its own repo (made by
+its builder), and a **church library**, if they have one, gets its own too. Never put a website and a
+library in the same repo, and a client with two websites has two projects, one repo each.
+
 ## Step 2. Create the repo
 ```bash
 gh repo create <owner>/<name> --private --clone

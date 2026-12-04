@@ -5,6 +5,9 @@ optional fields. **Major:** anything that changes ids, file layout, or the contr
 workspace needs. Templates only affect projects started after a release; existing projects are
 updated on purpose (see README, "Updating an old project").
 
+## 0.30.1 (2026-12-04)
+- **One repo per website.** `groundwork-setup` now says a website and a church library never share a repo, and a client with two websites has two projects. `groundwork-inbox` treats a repo shared by two projects as the rare case.
+
 ## 0.30.0 (2026-12-04)
 - **`groundwork-guides` points to a new `start` guide on the connector:** a tutor for people new to Groundwork or stuck. It asks the person's role (owner or admin, project manager, developer) and teaches step by step. The skill also says an unknown topic returns the current list, so guides added on the server later are found without a release.
 
