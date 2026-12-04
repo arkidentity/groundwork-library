@@ -5,6 +5,9 @@ optional fields. **Major:** anything that changes ids, file layout, or the contr
 workspace needs. Templates only affect projects started after a release; existing projects are
 updated on purpose (see README, "Updating an old project").
 
+## 0.30.0 (2026-12-04)
+- **`groundwork-guides` points to a new `start` guide on the connector:** a tutor for people new to Groundwork or stuck. It asks the person's role (owner or admin, project manager, developer) and teaches step by step. The skill also says an unknown topic returns the current list, so guides added on the server later are found without a release.
+
 ## 0.29.0 (2026-11-28)
 - **Artifact to page.** `groundwork-outbox` has a new step and script, `scripts/artifact-to-page.mjs`, that copies a Claude artifact's HTML into a hosted page (`workspace/deliverables/<slug>/`), since claude.ai can't be framed inside Groundwork. It checks the page against the sandbox first (blocks `window.claude`; warns about browser storage, outside files and a missing viewport tag), writes a new page as `audience: team`, and on a re-run refreshes only `index.html`, `pulled:` and `updated:`. Use it for tools people need to use; build a normal brand page for anything people should comment on.
 
