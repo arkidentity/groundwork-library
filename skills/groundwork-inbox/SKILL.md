@@ -104,6 +104,11 @@ rundown and its "mark done" step. Without the connector (repo copy only), follow
    AI Studio (Go High Level's builder) may need publishing there first. Ask the person "is this live?"; if not, reply
    `planned` ("we've made the change and it will be on your site shortly") and come back. When a
    change is live, give the page link on its own line in the reply ("See it: https://...").
+   **Several notes closed in one sitting with nothing to ask? One reply, not one each.** Put a single
+   short summary on the newest note (what's done, the "See it:" links, and that it covers the others),
+   then set the rest to `done` with no reply, and tell the person which notes closed quietly and where
+   the summary is. A note that needs a question, a decision or a "not yet" still gets its own reply.
+   Show the summary and that list for a yes first.
 6. **Mark done.** After a note is filed (or set aside with a yes), any reply is sent and the change
    is live, call `set_status` with `done`. Only for notes you handled. Show the list first.
 7. **Follow-up questions.** Follow the connector's outbox guide (`get_guide outbox`): check
@@ -276,7 +281,10 @@ A note with a thread is a conversation on a spot, and the person who left it see
 on the dot, next to what they were looking at. So for each one, draft a short reply in chat: what
 we heard and what we'll do (or did), in the client's words, no jargon, a sentence or three. Same
 rules as anything sent to the client (ground rule 3): **nothing is written without a yes**, and a
-reply to a team-only thread is for the team only.
+reply to a team-only thread is for the team only. When several threads are closed together and none
+needs a question, write one summary reply on the newest and mark the others `done` with no reply
+(say which, and why, in the rundown); only a thread that needs a question, a decision or a "not yet"
+gets its own.
 
 With a yes, append the reply to the thread file as the app does (see the contract, "Threads"):
 

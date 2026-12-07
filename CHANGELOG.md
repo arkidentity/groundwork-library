@@ -5,6 +5,9 @@ optional fields. **Major:** anything that changes ids, file layout, or the contr
 workspace needs. Templates only affect projects started after a release; existing projects are
 updated on purpose (see README, "Updating an old project").
 
+## 0.31.2 (2026-12-07)
+- **One reply for a batch of notes.** `groundwork-inbox` now says: when several notes are closed in one sitting and none needs a question, post one short summary reply on the newest, set the rest to `done` with no reply, and say which closed quietly. A note that needs a question, a decision or a "not yet" still gets its own reply. The connector's `replies` guide (v3) and `inbox` guide (v4) say the same, so plugin users get it without updating the plugin.
+
 ## 0.31.1 (2026-12-07)
 - **Fix: the groundwork plugin failed to upload in Claude desktop.** The `groundwork-guides` description was over the 1024-character limit. It is shorter now, and `validate` fails any skill description over 1024. Also folds the 0.31.0 schedule row (which had only been edited in the built plugin files, not the source skill) into the source, so a rebuild keeps it.
 
