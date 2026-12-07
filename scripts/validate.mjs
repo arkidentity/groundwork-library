@@ -141,6 +141,8 @@ for (const s of dirs(join(ROOT, 'skills'))) {
   if (typeof data.description !== 'string' || data.description.length < 40) err(rel(path), 'description is missing or too short to trigger on')
   // Claude desktop's plugin upload rejects "<" or ">" in a description (it reads them as XML tags).
   else if (/[<>]/.test(data.description)) err(rel(path), 'description contains "<" or ">"; use [placeholder] instead of <placeholder>')
+  // Claude desktop's plugin upload rejects a skill description over 1024 characters.
+  else if (data.description.length > 1024) err(rel(path), `description is ${data.description.length} characters; Claude desktop's upload allows at most 1024`)
   const text = read(path)
   if (/templates\/projects/.test(text)) err(rel(path), 'refers to the old templates/projects/ path (now templates/)')
   for (const ref of text.matchAll(/`templates\/([\w-]+)(?![\w.-])/g)) {

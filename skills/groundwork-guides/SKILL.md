@@ -1,6 +1,6 @@
 ---
 name: groundwork-guides
-description: Work in Groundwork (groundwork.chat) through its connector - the notes clients and teammates leave on live sites and pages, replies, the next questions to ask a client, pages for clients (including pages with questions on them), putting the Note button on a client's website, working from notes in a project repo, capturing a client's brand, and starting projects from templates. This skill only points to the right guide, because Groundwork serves the current guide for each job. Use when someone says "process the inbox", "what did [client] send", "anything new in Groundwork", "reply to the note", "make a Groundwork page", "make a branded page", "make a how-to page", "add a question to the page", "put the Note button on [client]'s site", "did the script tag work", "capture [client]'s brand", "start a project for [client]", "what should we ask [client]", "how do I set up Groundwork", "teach me Groundwork", "help me get started", "I'm stuck in Groundwork", or anything about Groundwork notes, pages, clients or workspaces.
+description: Work in Groundwork (groundwork.chat) through its connector - the notes clients and teammates leave on live sites and pages, replies, the next questions to ask a client, pages for clients, the Note button on a client website, working from notes in a project repo, capturing a client brand, starting projects from templates, and volunteer schedules. This skill only points to the right guide, because Groundwork serves the current guide for each job. Use when someone says "process the inbox", "what did [client] send", "anything new in Groundwork", "reply to the note", "make a Groundwork page", "put the Note button on [client]'s site", "capture [client]'s brand", "start a project for [client]", "what should we ask [client]", "set up a volunteer schedule", "how do I set up Groundwork", "teach me Groundwork", "help me get started", "I'm stuck in Groundwork", or anything about Groundwork notes, pages, clients or workspaces.
 ---
 
 # Groundwork
@@ -23,6 +23,7 @@ Call `get_guide` with the topic:
 | The job | Topic |
 |---|---|
 | New to Groundwork, stuck, or "how do I set this up?": a tutor that asks the person's role (owner or admin, project manager, developer) and teaches step by step | `start` |
+| Set up a volunteer schedule for a project (hourly slots, weekly bookings, terms and breaks, name and PIN) | `schedule` |
 | Process notes, read what a client sent, mark things done | `inbox` (with `replies`) |
 | Choose and word the next questions for a client | `outbox` |
 | Make a page a client will read, with or without questions on it | `pages` (the rules: lean, visual, questions on markers) |

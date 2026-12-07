@@ -5,6 +5,9 @@ optional fields. **Major:** anything that changes ids, file layout, or the contr
 workspace needs. Templates only affect projects started after a release; existing projects are
 updated on purpose (see README, "Updating an old project").
 
+## 0.31.1 (2026-12-07)
+- **Fix: the groundwork plugin failed to upload in Claude desktop.** The `groundwork-guides` description was over the 1024-character limit. It is shorter now, and `validate` fails any skill description over 1024. Also folds the 0.31.0 schedule row (which had only been edited in the built plugin files, not the source skill) into the source, so a rebuild keeps it.
+
 ## 0.30.1 (2026-12-04)
 - **One repo per website.** `groundwork-setup` now says a website and a church library never share a repo, and a client with two websites has two projects. `groundwork-inbox` treats a repo shared by two projects as the rare case.
 
