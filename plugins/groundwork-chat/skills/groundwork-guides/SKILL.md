@@ -31,6 +31,7 @@ Call `get_guide` with the topic:
 | Make changes from notes while a project's repo is open | `repo-work` |
 | Capture a client's brand from their website for their pages | `brand` |
 | A quick read-only look at what's waiting | `whats-waiting` |
+| Stuck on a screen or setting (where do I change it, why can't someone see a project) | `help` |
 
 Not sure which topic fits? Start with `start`. A `get_guide` call with an unknown topic returns the list of current topics, so a guide added on the server later can still be found without a new plugin release.
 

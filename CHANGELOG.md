@@ -5,6 +5,9 @@ optional fields. **Major:** anything that changes ids, file layout, or the contr
 workspace needs. Templates only affect projects started after a release; existing projects are
 updated on purpose (see README, "Updating an old project").
 
+## 0.31.3 (2026-12-09)
+- **Help when someone is stuck.** `groundwork-guides` lists a new topic, `help`: the connector's `get_guide "help"` returns the same Help pages groundwork.chat shows (where each setting is, roles, GitHub, Slack, Connect Claude, troubleshooting). START.md says menu → People (was Team members).
+
 ## 0.31.2 (2026-12-07)
 - **One reply for a batch of notes.** `groundwork-inbox` now says: when several notes are closed in one sitting and none needs a question, post one short summary reply on the newest, set the rest to `done` with no reply, and say which closed quietly. A note that needs a question, a decision or a "not yet" still gets its own reply. The connector's `replies` guide (v3) and `inbox` guide (v4) say the same, so plugin users get it without updating the plugin.
 
