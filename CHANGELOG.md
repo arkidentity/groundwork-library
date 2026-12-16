@@ -5,6 +5,9 @@ optional fields. **Major:** anything that changes ids, file layout, or the contr
 workspace needs. Templates only affect projects started after a release; existing projects are
 updated on purpose (see README, "Updating an old project").
 
+## 0.32.0 (2026-12-15)
+- **Directory edition points to the directory connector.** Anthropic's plugin review asked that the plugin not tell people to add a server by its address. `groundwork-chat` now has people add the approved **Groundwork Chat** connector from the Claude directory (https://claude.ai/directory/connectors/groundwork-chat); its `groundwork-connect` drops the custom-connector, terminal-command and key steps, and its README names the directory connector. Skills mark these parts with `<!-- full:start/end -->` and `<!-- directory:start ... directory:end -->`; the `groundwork` plugin keeps the full walkthrough.
+
 ## 0.31.3 (2026-12-09)
 - **Help when someone is stuck.** `groundwork-guides` lists a new topic, `help`: the connector's `get_guide "help"` returns the same Help pages groundwork.chat shows (where each setting is, roles, GitHub, Slack, Connect Claude, troubleshooting). START.md says menu → People (was Team members).
 

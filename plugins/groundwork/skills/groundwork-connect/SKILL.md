@@ -26,6 +26,7 @@ If not, ask which they use, then go to that section:
 
 ## 1. Add it in Claude (desktop, claude.ai, mobile)
 
+
 1. **Settings → Connectors → Add custom connector.** (If their organization's Owner already added
    it, Groundwork is already in that list: they just click **Connect** and skip to step 5.)
 2. **Name:** `Groundwork`. **URL:** `https://groundwork.chat/api/mcp`, exactly, no slash at the end.
@@ -53,6 +54,7 @@ In Auto mode Claude may act without asking even on "Needs approval"; the approva
 Manual mode. Then have them try it: *"What notes are waiting in Groundwork?"*
 
 ## 3. Claude Code in a terminal
+
 
 ```
 claude mcp add --transport http --scope user groundwork https://groundwork.chat/api/mcp
@@ -83,7 +85,7 @@ that page shows. A key belongs to one person and one computer.
 
 | What they see | What to do |
 |---|---|
-| No code email | Check spam. Codes only go to people who are **team** on a Groundwork workspace, at most 3 per email every 15 minutes. If it's still missing, make a key (section 3) or ask whoever runs their Groundwork team to check they're added. |
+| No code email | Check spam. Codes only go to people who are **team** on a Groundwork workspace, at most 3 per email every 15 minutes. If it's still missing, ask whoever runs their Groundwork team to check they're added. |
 | "That code didn't work" | Codes last 10 minutes and allow 5 tries. Send a new one and use the newest email. |
 | "Groundwork's Claude connector is for team members" | They're a client on that workspace, not team. Client people leave notes on the site instead. |
 | "Can't connect" / "doesn't recognise the app" | The sign-in page was opened from an old tab or bookmark. Start again from Claude's Connect button. |

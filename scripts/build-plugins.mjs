@@ -52,6 +52,18 @@ const plugins = [
     description: 'Work with Groundwork (groundwork.chat) in Claude: connect it, then process the notes clients and teammates leave on live sites, draft replies and next questions for your yes, make branded pages and capture a client brand, by following Groundwork\'s current guides.',
   },
 ]
+// The directory edition points to the Groundwork Chat connector in Claude's directory instead of
+// telling people to add a server by its address (the directory review requires one or the other).
+// In a skill, <!-- full:start -->...<!-- full:end --> is dropped for that edition and
+// <!-- directory:start ... directory:end --> is uncommented; other plugins keep the full text.
+const DIRECTORY_CONNECTOR = 'https://claude.ai/directory/connectors/groundwork-chat'
+const DIRECTORY_DESC = {
+  'groundwork-connect': 'Help someone connect Claude to Groundwork through the Groundwork Chat connector in the Claude directory, and answer every question on the way - the sign-in and emailed code, which tool permissions to allow, adding it for a whole organization, and what to do when it does not work. Use when someone says "connect Groundwork", "add the Groundwork connector", "set up Groundwork in Claude", "I didn\'t get the code", "the Groundwork tools aren\'t showing", "add Groundwork for my whole team", or asks how Claude reads their Groundwork notes.',
+}
+const forEdition = (text, directory) => directory
+  ? text.replace(/<!-- full:start -->[\s\S]*?<!-- full:end -->\n?/g, '').replace(/<!-- directory:start\n?([\s\S]*?)directory:end -->\n?/g, '$1')
+  : text.replace(/<!-- directory:start[\s\S]*?directory:end -->\n?/g, '').replace(/<!-- full:(start|end) -->\n?/g, '')
+const skillDesc = (p, s) => (p.directory && DIRECTORY_DESC[s]) || desc(s)
 const ALLOWED = /\.(md|txt|json|ya?ml|png|jpe?g|gif|webp)$/i
 const isBinary = (f) => /\.(png|jpe?g|gif|webp)$/i.test(f)
 const leftOutNote = (skill, left) => [
@@ -67,7 +79,7 @@ const leftOutNote = (skill, left) => [
 // The README shown as the directory listing. It must say everything the plugin runs, sends or
 // fetches (the directory's security scan checks behavior against it).
 function readme(p) {
-  const skills = p.skills.map((s) => `- **${s}**: ${short(desc(s))}`).join('\n')
+  const skills = p.skills.map((s) => `- **${s}**: ${short(skillDesc(p, s))}`).join('\n')
   return `# ${p.displayName ?? (p.name === 'groundwork' ? 'Groundwork' : p.name)}
 
 ${p.description}
@@ -83,7 +95,7 @@ ${skills}
 
 ## What it runs, sends and fetches
 
-- **The Groundwork connector** (https://groundwork.chat/api/mcp), when you've connected it, to list
+- **${p.directory ? `The Groundwork Chat connector in the Claude directory (${DIRECTORY_CONNECTOR})` : 'The Groundwork connector (https://groundwork.chat/api/mcp)'}**, when you've connected it, to list
   and read notes, reply, and set a note's status. Nothing is sent to a client without your yes in
   the chat. The skills pass their own version so Groundwork can tell you when an update is out.
 - **Files in your own repositories**: notes, decisions and drafts are written into the project
@@ -130,7 +142,12 @@ for (const p of plugins) {
         const rel = relative(src, full).replace(/\\/g, '/')
         if (statSync(full).isDirectory()) walk(full)
         else if (p.directory && !ALLOWED.test(f)) left.push(rel)
-        else want.set(`${root}/skills/${skill}/${rel}`, isBinary(f) ? readFileSync(full) : norm(readFileSync(full, 'utf8')))
+        else if (isBinary(f)) want.set(`${root}/skills/${skill}/${rel}`, readFileSync(full))
+        else {
+          let t = forEdition(norm(readFileSync(full, 'utf8')), p.directory)
+          if (p.directory && rel === 'SKILL.md' && DIRECTORY_DESC[skill]) t = t.replace(/^description:.*$/m, `description: ${DIRECTORY_DESC[skill]}`)
+          want.set(`${root}/skills/${skill}/${rel}`, t)
+        }
       }
     }
     walk(src)

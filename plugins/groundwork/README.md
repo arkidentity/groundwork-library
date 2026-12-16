@@ -14,7 +14,7 @@ questions, and keep the project's repository in step.
 
 ## What it runs, sends and fetches
 
-- **The Groundwork connector** (https://groundwork.chat/api/mcp), when you've connected it, to list
+- **The Groundwork connector (https://groundwork.chat/api/mcp)**, when you've connected it, to list
   and read notes, reply, and set a note's status. Nothing is sent to a client without your yes in
   the chat. The skills pass their own version so Groundwork can tell you when an update is out.
 - **Files in your own repositories**: notes, decisions and drafts are written into the project
