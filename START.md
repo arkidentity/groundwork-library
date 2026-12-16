@@ -39,14 +39,22 @@ The plugin and the connector are separate, and the order doesn't matter.
 ## 2. Connect Groundwork (optional)
 
 **From Claude (desktop, claude.ai or mobile), no key:**
-1. Claude → **Settings → Connectors → Add custom connector**. Name it Groundwork and paste
-   `https://groundwork.chat/api/mcp`.
-2. Leave sign-in on **Sign in now** and **Use Claude's published identity**, and add no headers.
-3. Click **Connect**, sign in to Groundwork with the 6-digit code it emails you, and click **Allow**.
+1. Open **Groundwork Chat** in the Claude directory:
+   https://claude.ai/directory/connectors/groundwork-chat (or Claude → **Settings → Connectors →
+   Browse** and search "Groundwork Chat").
+2. Click **Connect**, sign in to Groundwork with the 6-digit code it emails you, and click **Allow**.
 
 It follows your Claude account, so you do this once, not per computer. You can turn it off at
 groundwork.chat → **Team → Connect Claude**. If your organization's Owner already added it for
-everyone, just click **Connect** next to Groundwork in Settings → Connectors.
+everyone, just click **Connect** next to Groundwork Chat in Settings → Connectors.
+
+**Already added an older "Groundwork" connector by address?** It keeps working. If you add Groundwork
+Chat, remove the old one so Claude doesn't see the tools twice.
+
+**Can't use the directory?** (Some organizations block it.) Add it by address instead: **Settings →
+Connectors → Add custom connector**, name it Groundwork, paste `https://groundwork.chat/api/mcp`,
+leave sign-in on **Sign in now** and **Use Claude's published identity**, add no headers, then
+Connect as above.
 
 With the plugin added, you can also just ask Claude: *"Help me connect Groundwork."* It walks you
 through each screen.
@@ -62,8 +70,8 @@ through each screen.
 | Tool permissions: Reply, Set status | **Needs approval** | Clients see replies (and may get an email or Slack message), so read them first. |
 
 - **Adding it for your whole organization?** Adding it under your own Settings connects only you,
-  even if you're the Owner. For everyone, the Owner uses Organization settings → Connectors → Add →
-  Custom → Web with the same choices. Each person then clicks Connect and signs in as themselves.
+  even if you're the Owner. For everyone, the Owner opens Organization settings → Connectors and
+  adds **Groundwork Chat** from the directory. Each person then clicks Connect and signs in as themselves.
   Its sign-in settings can't be changed afterwards, so get it working for one person first.
 - **No code email?** Check spam. Codes only go to people who are team on a Groundwork workspace, at
   most 3 per 15 minutes, and last 10 minutes. Type the code on the same page that asked for it.

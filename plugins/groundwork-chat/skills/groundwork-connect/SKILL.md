@@ -61,6 +61,8 @@ Code then lists it under `/mcp`. If it shows there as needing sign-in, pick it a
 - Then each member clicks **Connect** next to Groundwork in their own Settings → Connectors and signs
   in **as themselves**. Each sees only their own workspaces; people who aren't team in Groundwork get
   nothing.
+- **Switching from an older "Groundwork" connector added by address:** add Groundwork Chat, then
+  remove the old one, so Claude doesn't see the tools twice.
 
 ## 5. When it doesn't work
 

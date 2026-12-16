@@ -1,6 +1,6 @@
 ---
 name: groundwork-connect
-description: Help someone connect Claude to Groundwork (the Groundwork connector at https://groundwork.chat/api/mcp) and answer every question on the way - which sign-in and OAuth options to pick, what to put in headers, which tool permissions to allow, the emailed code, adding it for a whole organization, the terminal route, and what to do when it doesn't work. Use when someone says "connect Groundwork", "add the Groundwork connector", "set up Groundwork in Claude", "which option do I pick", "what do I do for permissions", "I didn't get the code", "the Groundwork tools aren't showing", "add Groundwork for my whole team", or asks how Claude reads their Groundwork notes.
+description: Help someone connect Claude to Groundwork (the Groundwork Chat connector in the Claude directory, or by address at https://groundwork.chat/api/mcp) and answer every question on the way - which sign-in and OAuth options to pick, what to put in headers, which tool permissions to allow, the emailed code, adding it for a whole organization, the terminal route, and what to do when it doesn't work. Use when someone says "connect Groundwork", "add the Groundwork connector", "set up Groundwork in Claude", "which option do I pick", "what do I do for permissions", "I didn't get the code", "the Groundwork tools aren't showing", "add Groundwork for my whole team", or asks how Claude reads their Groundwork notes.
 ---
 
 # Connect Claude to Groundwork
@@ -26,7 +26,6 @@ If not, ask which they use, then go to that section:
 
 ## 1. Add it in Claude (desktop, claude.ai, mobile)
 
-<!-- directory:start
 1. Open the Groundwork Chat connector in the Claude directory:
    https://claude.ai/directory/connectors/groundwork-chat (or **Settings → Connectors → Browse**
    and search "Groundwork Chat"). If their organization's Owner already added it, Groundwork is
@@ -37,11 +36,14 @@ If not, ask which they use, then go to that section:
    - Click **Allow**. If they're already signed in to groundwork.chat in that browser, it goes
      straight to Allow.
 3. Back in Claude, the connector shows **Disconnect** and its tools. Go to section 2.
-directory:end -->
 <!-- full:start -->
 
-1. **Settings → Connectors → Add custom connector.** (If their organization's Owner already added
-   it, Groundwork is already in that list: they just click **Connect** and skip to step 5.)
+### Or add it by address
+
+Only if the directory isn't available to them (for example, their organization blocks directory
+connectors):
+
+1. **Settings → Connectors → Add custom connector.**
 2. **Name:** `Groundwork`. **URL:** `https://groundwork.chat/api/mcp`, exactly, no slash at the end.
 3. **Authentication: Sign in now.** Every Groundwork tool needs an account, so sign in up front.
    Not "Sign in when needed" (nothing works without an account) and not "No sign-in".
@@ -90,14 +92,11 @@ that page shows. A key belongs to one person and one computer.
 ## 4. For a whole organization (Owner of a Claude Team or Enterprise plan)
 
 - Adding it under your own Settings connects **only you**. Nobody else sees it.
-<!-- directory:start
 - For everyone: **Organization settings → Connectors**, find **Groundwork Chat** in the directory
   and add it for the organization.
-directory:end -->
 <!-- full:start -->
-- For everyone: **Organization settings → Connectors → Add → Custom → Web**, URL
-  `https://groundwork.chat/api/mcp`, same choices as section 1 (Sign in now, Claude's published
-  identity, no headers).
+- (By address instead: **Organization settings → Connectors → Add → Custom → Web**, URL
+  `https://groundwork.chat/api/mcp`, same choices as "Or add it by address" in section 1.)
 <!-- full:end -->
 - Then each member clicks **Connect** next to Groundwork in their own Settings → Connectors and signs
   in **as themselves**. Each sees only their own workspaces; people who aren't team in Groundwork get
@@ -109,6 +108,8 @@ directory:end -->
 - If the Owner also added it personally, they'll see Groundwork twice. Disconnect and remove the
   personal one.
 <!-- full:end -->
+- **Switching from an older "Groundwork" connector added by address:** add Groundwork Chat, then
+  remove the old one, so Claude doesn't see the tools twice.
 
 ## 5. When it doesn't work
 
